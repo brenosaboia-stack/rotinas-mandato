@@ -209,6 +209,14 @@ normas:
 
 # Consolidações que os projetos de lei alteram com frequência (incluídas em 11/12/2026).
 # O texto da CMRJ é o original; as leis de inclusão estão listadas em anexos/<chave>/inclusoes.csv.
+- chave: tecnica-legislativa
+  titulo: Elaboração, redação, alteração e consolidação das leis municipais
+  norma: Lei Complementar nº 48, de 5 de dezembro de 2000
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 48, ano: 2000}
+
 - chave: calendario-oficial
   titulo: Calendário Oficial de Eventos e Datas Comemorativas (consolidação)
   norma: Lei nº 5.146, de 2010
