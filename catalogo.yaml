@@ -1,0 +1,676 @@
+# Catálogo da Biblioteca Normativa do Mandato Pedro Duarte (CMRJ)
+#
+# Camadas:
+#   1 = núcleo: texto integral no repositório, primeira consulta para qualquer pergunta do eixo
+#   2 = referência: texto integral no repositório, consultado quando o mapa temático aponta
+#   3 = catálogo: só metadados e link oficial; o texto é lido na fonte quando necessário
+#
+# Fontes de texto:
+#   ctresb = repositório público github.com/ctresb/leis (texto compilado de planalto.gov.br e normas.leg.br)
+#   cmrj   = base de legislação da Câmara Municipal do Rio (aplicnt.camara.rj.gov.br, contlei.nsf)
+#   manual = carga manual a partir de arquivo oficial enviado pela equipe
+#
+# Chaves são fixas: servem de identificador comum com a Base de Conhecimento do Mandato
+# (coluna "normas afetadas"). Não renomear uma chave depois de criada.
+
+eixos:
+  01-constitucional: Constituições e Lei Orgânica
+  02-processo-legislativo: Regimento, técnica legislativa e normas internas da CMRJ
+  03-urbanismo: Plano Diretor, uso e ocupação do solo, licenciamento, operações urbanas
+  04-orcamento-financas: Ciclo orçamentário, responsabilidade fiscal, contabilidade pública
+  05-contratacoes-concessoes: Licitações, contratos, concessões, PPPs, consórcios, estatais
+  06-controle-transparencia: Controle externo, improbidade, acesso à informação, dados, ações constitucionais
+  07-tributario: Tributos municipais e reforma tributária
+  08-mobilidade: Mobilidade urbana, trânsito e transporte
+  09-ambiental-patrimonio: Meio ambiente, patrimônio cultural, desapropriação
+  10-administracao-servidores: Organização administrativa, servidores, processo administrativo
+  11-eleitoral: Eleições, partidos e inelegibilidade
+  12-saude-social: Saúde, vigilância sanitária e políticas sociais
+
+normas:
+
+# ---------------------------------------------------------------- CAMADA 1: NÚCLEO
+- chave: cf
+  titulo: Constituição Federal + ADCT
+  norma: Constituição da República Federativa do Brasil de 1988
+  data: 1988-10-05
+  esfera: federal
+  eixo: 01-constitucional
+  camada: 1
+  fonte: {tipo: ctresb, caminho: constituicao.md}
+  fonte_oficial: https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
+
+- chave: lom-rio
+  titulo: Lei Orgânica do Município do Rio de Janeiro
+  norma: Lei Orgânica do Município do Rio de Janeiro, de 5 de abril de 1990
+  esfera: municipal
+  eixo: 01-constitucional
+  camada: 1
+  fonte: {tipo: cmrj-organica}
+  nota: >-
+    Texto da base própria da LOM na CMRJ (organica.nsf), com a redação anterior riscada ao lado da vigente.
+    Baixado por scripts/lom.py. Conferido contra o PDF da CMRJ de 09/11/2026 enviado pela equipe (mesmos 492 artigos).
+
+- chave: regimento-cmrj
+  titulo: Regimento Interno da CMRJ
+  norma: Resolução nº 1.673, de 10 de setembro de 2025
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 1
+  fonte: {tipo: cmrj, view: resolucao, numero: 1673, ano: 2025}
+  alteracoes_conhecidas:
+    - Resolução nº 1.678/2025 (altera o § 2º do art. 17)
+
+- chave: lc-95-1998
+  titulo: Técnica legislativa (LC 95/1998)
+  norma: Lei Complementar nº 95, de 26 de fevereiro de 1998
+  esfera: federal
+  eixo: 02-processo-legislativo
+  camada: 1
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/1998/lcp-95-1998-02-26.md}
+
+- chave: plano-diretor
+  titulo: Plano Diretor de Desenvolvimento Urbano Sustentável
+  norma: Lei Complementar nº 270, de 16 de janeiro de 2024
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 1
+  fonte: {tipo: cmrj, view: leicomp, numero: 270, ano: 2024}
+  alteracoes_conhecidas:
+    - LC 274/2024 (arts. 40 a 45)
+    - LC 281/2025 (arts. 23 a 37)
+    - LC 291/2025 (arts. 22 a 24)
+    - LC 299/2026 (art. 7º, § 5º do art. 371)
+    - LC 301/2026 (art. 35, tabela da RP 2.2 do Anexo XXI; art. 61, IV, revoga o § 1º do art. 437)
+  regulamentacoes:
+    - LC 292/2025 (regulamenta o art. 284, III: intervenção em imóveis com risco estrutural)
+  nota: Texto compilado pelo mandato (scripts/compilar.py) sobre o republicado após rejeição de vetos. Anexos em PDF listados no arquivo; anexos tabulares na versão vigente em anexos/plano-diretor/.
+
+- chave: estatuto-cidade
+  titulo: Estatuto da Cidade
+  norma: Lei nº 10.257, de 10 de julho de 2001
+  esfera: federal
+  eixo: 03-urbanismo
+  camada: 1
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2001/lei-10257-2001-07-10.md}
+
+- chave: ppa-2026-2029
+  titulo: Plano Plurianual 2026-2029
+  norma: Lei nº 9.275, de 13 de janeiro de 2026
+  esfera: municipal
+  eixo: 04-orcamento-financas
+  camada: 1
+  fonte: {tipo: cmrj, view: leiord, numero: 9275, ano: 2026}
+
+- chave: ldo-2027
+  titulo: LDO 2027
+  norma: Lei nº 9.535, de 21 de julho de 2026
+  esfera: municipal
+  eixo: 04-orcamento-financas
+  camada: 1
+  fonte: {tipo: cmrj, view: leiord, numero: 9535, ano: 2026}
+
+- chave: loa-2026
+  titulo: LOA 2026 (orçamento em execução)
+  norma: Lei nº 9.276, de 13 de janeiro de 2026
+  esfera: municipal
+  eixo: 04-orcamento-financas
+  camada: 1
+  fonte: {tipo: cmrj, view: leiord, numero: 9276, ano: 2026}
+  vigencia_ate: 2026-12-31
+  nota: Substituir pela LOA 2027 quando sancionada; mover esta para normas/99-historico.
+
+- chave: lrf
+  titulo: Lei de Responsabilidade Fiscal
+  norma: Lei Complementar nº 101, de 4 de maio de 2000
+  esfera: federal
+  eixo: 04-orcamento-financas
+  camada: 1
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/2000/lcp-101-2000-05-04.md}
+
+- chave: lei-4320
+  titulo: Normas gerais de direito financeiro
+  norma: Lei nº 4.320, de 17 de março de 1964
+  esfera: federal
+  eixo: 04-orcamento-financas
+  camada: 1
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1964/lei-4320-1964-03-17.md}
+
+- chave: lei-14133
+  titulo: Lei de Licitações e Contratos
+  norma: Lei nº 14.133, de 1º de abril de 2021
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 1
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2021/lei-14133-2021-04-01.md}
+
+# ---------------------------------------------------------------- CAMADA 2: REFERÊNCIA
+# 01 constitucional
+- chave: ce-rj
+  titulo: Constituição do Estado do Rio de Janeiro
+  norma: Constituição do Estado do Rio de Janeiro de 1989
+  data: 1989-10-05
+  esfera: estadual
+  eixo: 01-constitucional
+  camada: 2
+  fonte: {tipo: ctresb, caminho: estaduais/RJ/constituicao/1989/constituicao-rj-alerj.md}
+
+# 02 processo legislativo e normas internas
+- chave: estrutura-cmrj
+  titulo: Estrutura administrativa da CMRJ
+  norma: Lei nº 8.058, de 2023
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 8058, ano: 2023}
+
+- chave: lei-9709
+  titulo: Plebiscito, referendo e iniciativa popular
+  norma: Lei nº 9.709, de 18 de novembro de 1998
+  esfera: federal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1998/lei-9709-1998-11-18.md}
+
+- chave: diligencias-vereador
+  titulo: Diligências dos vereadores junto à administração municipal
+  norma: Lei nº 1.692, de 26 de março de 1991
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 1692, ano: 1991}
+  nota: Regulamenta o art. 47, § 1º, da LOM. Declarada inconstitucional em parte.
+
+- chave: del-201
+  titulo: Crimes de responsabilidade de prefeitos e vereadores
+  norma: Decreto-Lei nº 201, de 27 de fevereiro de 1967
+  esfera: federal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/decretos-lei/1967/del-201-1967-02-27.md}
+
+- chave: logradouros-vedacoes
+  titulo: Vedações na denominação de logradouros
+  norma: Lei nº 6.242, de 2017
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 6242, ano: 2017}
+  alteracoes_conhecidas:
+    - Lei nº 7.164/2021
+
+- chave: logradouros-duplicidade
+  titulo: Proibição de homenageado duplicado em logradouros
+  norma: Lei nº 6.358, de 2018
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 6358, ano: 2018}
+
+# Consolidações que os projetos de lei alteram com frequência (incluídas em 11/12/2026).
+# O texto da CMRJ é o original; as leis de inclusão estão listadas em anexos/<chave>/inclusoes.csv.
+- chave: calendario-oficial
+  titulo: Calendário Oficial de Eventos e Datas Comemorativas (consolidação)
+  norma: Lei nº 5.146, de 2010
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 5146, ano: 2010}
+  aviso_diario: false  # inclusões são rotineiras; o vigia diário não avisa
+  nota: >-
+    Projetos que incluem data no calendário alteram esta lei ("Inclui ... no Calendário Oficial da Cidade
+    consolidado pela Lei nº 5.146/2010"). Antes de redigir, procurar a data ou o evento em anexos/calendario-oficial/inclusoes.csv.
+
+- chave: utilidade-publica
+  titulo: Declarações de utilidade pública (consolidação)
+  norma: Lei nº 5.242, de 2011
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 5242, ano: 2011}
+  aviso_diario: false  # inclusões são rotineiras; o vigia diário não avisa
+  nota: >-
+    Projetos que declaram entidade de utilidade pública alteram esta lei ("Inclui na Lei nº 5.242/2011 ...").
+    Antes de redigir, procurar a entidade em anexos/utilidade-publica/inclusoes.csv.
+
+- chave: cidades-irmas
+  titulo: Cidades-irmãs do Rio de Janeiro (consolidação)
+  norma: Lei nº 5.919, de 2015
+  esfera: municipal
+  eixo: 02-processo-legislativo
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 5919, ano: 2015}
+  aviso_diario: false  # inclusões são rotineiras; o vigia diário não avisa
+  nota: >-
+    Projetos que declaram cidade-irmã alteram esta lei ("Inclui na Lei nº 5.919/2015 ...").
+    Antes de redigir, procurar a cidade em anexos/cidades-irmas/inclusoes.csv.
+
+# 03 urbanismo
+- chave: lc-274-2024
+  titulo: Regulamentação dos instrumentos do Plano Diretor
+  norma: Lei Complementar nº 274, de 17 de julho de 2024
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 274, ano: 2024}
+
+- chave: coes
+  titulo: Código de Obras e Edificações Simplificado (COES)
+  norma: Lei Complementar nº 198, de 14 de janeiro de 2019
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 198, ano: 2019}
+
+- chave: lc-281-2025
+  titulo: Licenciamento e legalização de construções e acréscimos
+  norma: Lei Complementar nº 281, de 30 de maio de 2025
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 281, ano: 2025}
+
+- chave: reviver-centro
+  titulo: Programa Reviver Centro
+  norma: Lei Complementar nº 229, de 14 de julho de 2021
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 229, ano: 2021}
+
+- chave: ouc-porto
+  titulo: Operação Urbana Consorciada da Região do Porto
+  norma: Lei Complementar nº 101, de 23 de novembro de 2009
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 101, ano: 2009}
+  alteracoes_conhecidas:
+    - LC 267/2023 (expande a OUC)
+    - LC 301/2026 (AEIU Praça Onze Maravilha)
+
+- chave: lei-6766
+  titulo: Parcelamento do solo urbano
+  norma: Lei nº 6.766, de 19 de dezembro de 1979
+  esfera: federal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1979/lei-6766-1979-12-19.md}
+
+- chave: reurb
+  titulo: Regularização fundiária (Reurb)
+  norma: Lei nº 13.465, de 11 de julho de 2017
+  esfera: federal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2017/lei-13465-2017-07-11.md}
+
+- chave: estatuto-metropole
+  titulo: Estatuto da Metrópole
+  norma: Lei nº 13.089, de 12 de janeiro de 2015
+  esfera: federal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2015/lei-13089-2015-01-12.md}
+
+# 04 orçamento e finanças
+- chave: caf
+  titulo: Código de Administração Financeira e Contabilidade Pública do Município
+  norma: Lei nº 207, de 19 de dezembro de 1980
+  esfera: municipal
+  eixo: 04-orcamento-financas
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 207, ano: 1980}
+  nota: Ratificado pela LC 1/1990 e alterado por diversas leis complementares (ver fontes/cmrj/cmrj_leicomp.csv).
+
+# 05 contratações e concessões
+- chave: lei-8987
+  titulo: Concessões e permissões de serviços públicos
+  norma: Lei nº 8.987, de 13 de fevereiro de 1995
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1995/lei-8987-1995-02-13.md}
+
+- chave: lei-11079
+  titulo: Parcerias público-privadas
+  norma: Lei nº 11.079, de 30 de dezembro de 2004
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2004/lei-11079-2004-12-30.md}
+
+- chave: propar-rio
+  titulo: Programa Municipal de PPPs (PROPAR-RIO)
+  norma: Lei Complementar nº 105, de 2009
+  esfera: municipal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 105, ano: 2009}
+
+- chave: lei-13303
+  titulo: Estatuto das empresas estatais
+  norma: Lei nº 13.303, de 30 de junho de 2016
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2016/lei-13303-2016-06-30.md}
+
+- chave: lei-11107
+  titulo: Consórcios públicos
+  norma: Lei nº 11.107, de 6 de abril de 2005
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2005/lei-11107-2005-04-06.md}
+
+- chave: mrosc
+  titulo: Marco regulatório das organizações da sociedade civil
+  norma: Lei nº 13.019, de 31 de julho de 2014
+  esfera: federal
+  eixo: 05-contratacoes-concessoes
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2014/lei-13019-2014-07-31.md}
+
+# 06 controle e transparência
+- chave: tcm-rio
+  titulo: Organização do Tribunal de Contas do Município
+  norma: Lei nº 289, de 1981
+  esfera: municipal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 289, ano: 1981}
+
+- chave: lai
+  titulo: Lei de Acesso à Informação
+  norma: Lei nº 12.527, de 18 de novembro de 2011
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2011/lei-12527-2011-11-18.md}
+
+- chave: lgpd
+  titulo: Lei Geral de Proteção de Dados
+  norma: Lei nº 13.709, de 14 de agosto de 2018
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2018/lei-13709-2018-08-14.md}
+
+- chave: improbidade
+  titulo: Lei de Improbidade Administrativa
+  norma: Lei nº 8.429, de 2 de junho de 1992
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1992/lei-8429-1992-06-02.md}
+  nota: Texto compilado já incorpora a Lei 14.230/2021.
+
+- chave: anticorrupcao
+  titulo: Lei Anticorrupção
+  norma: Lei nº 12.846, de 1º de agosto de 2013
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2013/lei-12846-2013-08-01.md}
+
+- chave: acao-popular
+  titulo: Ação popular
+  norma: Lei nº 4.717, de 29 de junho de 1965
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1965/lei-4717-1965-06-29.md}
+
+- chave: acao-civil-publica
+  titulo: Ação civil pública
+  norma: Lei nº 7.347, de 24 de julho de 1985
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1985/lei-7347-1985-07-24.md}
+
+- chave: usuario-servico-publico
+  titulo: Código de defesa do usuário de serviço público
+  norma: Lei nº 13.460, de 26 de junho de 2017
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2017/lei-13460-2017-06-26.md}
+
+- chave: governo-digital
+  titulo: Lei do Governo Digital (dados abertos)
+  norma: Lei nº 14.129, de 29 de março de 2021
+  esfera: federal
+  eixo: 06-controle-transparencia
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2021/lei-14129-2021-03-29.md}
+
+# 07 tributário
+- chave: ctm
+  titulo: Código Tributário Municipal
+  norma: Lei nº 691, de 1984
+  esfera: municipal
+  eixo: 07-tributario
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 691, ano: 1984}
+
+- chave: ctn
+  titulo: Código Tributário Nacional
+  norma: Lei nº 5.172, de 25 de outubro de 1966
+  esfera: federal
+  eixo: 07-tributario
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1966/lei-5172-1966-10-25.md}
+
+- chave: lc-116-iss
+  titulo: ISS (normas gerais)
+  norma: Lei Complementar nº 116, de 31 de julho de 2003
+  esfera: federal
+  eixo: 07-tributario
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/2003/lcp-116-2003-07-31.md}
+
+- chave: lc-214-ibs-cbs
+  titulo: Reforma tributária (IBS, CBS e IS)
+  norma: Lei Complementar nº 214, de 16 de janeiro de 2025
+  esfera: federal
+  eixo: 07-tributario
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/2025/lcp-214-2025-01-16.md}
+
+# 08 mobilidade
+- chave: mobilidade-urbana
+  titulo: Política Nacional de Mobilidade Urbana
+  norma: Lei nº 12.587, de 3 de janeiro de 2012
+  esfera: federal
+  eixo: 08-mobilidade
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2012/lei-12587-2012-01-03.md}
+
+- chave: ctb
+  titulo: Código de Trânsito Brasileiro
+  norma: Lei nº 9.503, de 23 de setembro de 1997
+  esfera: federal
+  eixo: 08-mobilidade
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1997/lei-9503-1997-09-23.md}
+
+# 09 ambiental e patrimônio
+- chave: desapropriacao
+  titulo: Desapropriação por utilidade pública
+  norma: Decreto-Lei nº 3.365, de 21 de junho de 1941
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/decretos-lei/1941/del-3365-1941-06-21.md}
+
+- chave: tombamento
+  titulo: Proteção do patrimônio histórico e artístico (tombamento)
+  norma: Decreto-Lei nº 25, de 30 de novembro de 1937
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/decretos-lei/1937/del-25-1937-11-30.md}
+
+- chave: pnma
+  titulo: Política Nacional do Meio Ambiente
+  norma: Lei nº 6.938, de 31 de agosto de 1981
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1981/lei-6938-1981-08-31.md}
+
+- chave: lc-140
+  titulo: Competências ambientais comuns
+  norma: Lei Complementar nº 140, de 8 de dezembro de 2011
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/2011/lcp-140-2011-12-08.md}
+
+- chave: snuc
+  titulo: Sistema Nacional de Unidades de Conservação
+  norma: Lei nº 9.985, de 18 de julho de 2000
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2000/lei-9985-2000-07-18.md}
+
+- chave: residuos-solidos
+  titulo: Política Nacional de Resíduos Sólidos
+  norma: Lei nº 12.305, de 2 de agosto de 2010
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2010/lei-12305-2010-08-02.md}
+
+- chave: saneamento
+  titulo: Diretrizes nacionais de saneamento básico
+  norma: Lei nº 11.445, de 5 de janeiro de 2007
+  esfera: federal
+  eixo: 09-ambiental-patrimonio
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2007/lei-11445-2007-01-05.md}
+  nota: Texto compilado já incorpora o novo marco (Lei 14.026/2020).
+
+# 10 administração e servidores
+- chave: estatuto-servidores-rio
+  titulo: Estatuto dos Funcionários Públicos do Poder Executivo Municipal
+  norma: Lei nº 94, de 14 de março de 1979
+  esfera: municipal
+  eixo: 10-administracao-servidores
+  camada: 2
+  fonte: {tipo: cmrj, view: leiord, numero: 94, ano: 1979}
+
+- chave: processo-administrativo
+  titulo: Processo administrativo (federal, aplicação subsidiária)
+  norma: Lei nº 9.784, de 29 de janeiro de 1999
+  esfera: federal
+  eixo: 10-administracao-servidores
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1999/lei-9784-1999-01-29.md}
+
+- chave: lindb
+  titulo: Lei de Introdução às Normas do Direito Brasileiro
+  norma: Decreto-Lei nº 4.657, de 4 de setembro de 1942
+  esfera: federal
+  eixo: 10-administracao-servidores
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/decretos-lei/1942/del-4657-1942-09-04.md}
+
+- chave: liberdade-economica
+  titulo: Declaração de Direitos de Liberdade Econômica
+  norma: Lei nº 13.874, de 20 de setembro de 2019
+  esfera: federal
+  eixo: 10-administracao-servidores
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2019/lei-13874-2019-09-20.md}
+
+# 11 eleitoral
+- chave: lei-eleicoes
+  titulo: Lei das Eleições
+  norma: Lei nº 9.504, de 30 de setembro de 1997
+  esfera: federal
+  eixo: 11-eleitoral
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1997/lei-9504-1997-09-30.md}
+
+- chave: inelegibilidades
+  titulo: Lei de Inelegibilidades
+  norma: Lei Complementar nº 64, de 18 de maio de 1990
+  esfera: federal
+  eixo: 11-eleitoral
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-complementares/1990/lcp-64-1990-05-18.md}
+
+- chave: codigo-eleitoral
+  titulo: Código Eleitoral
+  norma: Lei nº 4.737, de 15 de julho de 1965
+  esfera: federal
+  eixo: 11-eleitoral
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1965/lei-4737-1965-07-15.md}
+
+- chave: partidos
+  titulo: Lei dos Partidos Políticos
+  norma: Lei nº 9.096, de 19 de setembro de 1995
+  esfera: federal
+  eixo: 11-eleitoral
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1995/lei-9096-1995-09-19.md}
+
+# 12 saúde e social
+- chave: codigo-vigilancia-sanitaria
+  titulo: Código de Vigilância Sanitária, Zoonoses e Inspeção Agropecuária
+  norma: Lei Complementar nº 197, de 2018
+  esfera: municipal
+  eixo: 12-saude-social
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 197, ano: 2018}
+
+- chave: infracoes-sanitarias
+  titulo: Infrações à legislação sanitária federal
+  norma: Lei nº 6.437, de 20 de agosto de 1977
+  esfera: federal
+  eixo: 12-saude-social
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1977/lei-6437-1977-08-20.md}
+
+- chave: lbi
+  titulo: Lei Brasileira de Inclusão
+  norma: Lei nº 13.146, de 6 de julho de 2015
+  esfera: federal
+  eixo: 12-saude-social
+  camada: 2
+  fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2015/lei-13146-2015-07-06.md}
+
+# ---------------------------------------------------------------- CAMADA 3: CATÁLOGO (só metadados)
+- {chave: res-1678-2025, titulo: Altera o § 2º do art. 17 do Regimento Interno, norma: Resolução nº 1.678/2025, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1678, ano: 2025}}
+- {chave: elom-43-2025, titulo: Emenda à LOM nº 43 (reforma junto com o Regimento), norma: Emenda à Lei Orgânica nº 43, de 10/09/2025, esfera: municipal, eixo: 01-constitucional, camada: 3, fonte: {tipo: cmrj, view: emenda, numero: 43, ano: 2025}}
+- {chave: conselho-etica-cmrj, titulo: Conselho de Ética e Decoro Parlamentar, norma: Resolução nº 1.133/2009, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1133, ano: 2009}}
+- {chave: medalha-pedro-ernesto, titulo: Medalha de Mérito Pedro Ernesto, norma: Resolução nº 40/1980, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 40, ano: 1980}}
+- {chave: medalha-chiquinha-gonzaga, titulo: Medalha Chiquinha Gonzaga, norma: Resolução nº 846/1999, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 846, ano: 1999}}
+- {chave: medalha-sao-francisco, titulo: Medalha São Francisco de Assis - 3º Milênio, norma: Resolução nº 1.093/2007, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1093, ano: 2007}}
+- {chave: titulo-helio-gracie, titulo: Título de Mérito Esportivo Mestre Hélio Gracie, norma: Resolução nº 1.576/2022, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1576, ano: 2022}}
+- {chave: lc-299-2026, titulo: Altera o Plano Diretor (art. 5º), norma: Lei Complementar nº 299/2026, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 299, ano: 2026}}
+- {chave: lc-301-2026, titulo: AEIU Praça Onze Maravilha (altera LC 97, 229, 232, 270 e 281), norma: Lei Complementar nº 301/2026, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 301, ano: 2026}}
+- {chave: ferros-velhos-1990, titulo: Obrigações dos ferros-velhos (sucata e peças), norma: Lei nº 1.556/1990, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 1556, ano: 1990}}
+- {chave: sucatas-2021, titulo: Identificação de vendedores e compradores de sucata, norma: Lei nº 7.216/2021, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 7216, ano: 2021}}
+- {chave: ferros-velhos-monitoramento, titulo: Monitoramento por imagens em ferros-velhos e sucatas, norma: Lei Complementar nº 236/2021, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 236, ano: 2021}}
+- {chave: desmanches-2009, titulo: Proibição de estoque em desmanches (ferros-velhos), norma: Lei nº 5.093/2009, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 5093, ano: 2009}}
+- {chave: fundo-mobilidade, titulo: Fundo de Mobilidade Urbana Sustentável, norma: Lei nº 6.320/2018, esfera: municipal, eixo: 08-mobilidade, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 6320, ano: 2018}}
+- {chave: logradouros-alteracao, titulo: Alterações de denominação de logradouros, norma: Lei nº 3.528/2003, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 3528, ano: 2003}}
+- {chave: guardas-municipais, titulo: Estatuto Geral das Guardas Municipais, norma: Lei nº 13.022/2014, esfera: federal, eixo: 10-administracao-servidores, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2014/lei-13022-2014-08-08.md}}
+- {chave: anvisa, titulo: Sistema Nacional de Vigilância Sanitária e ANVISA, norma: Lei nº 9.782/1999, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1999/lei-9782-1999-01-26.md}}
+- {chave: sus, titulo: Lei Orgânica da Saúde, norma: Lei nº 8.080/1990, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1990/lei-8080-1990-09-19.md}}
+- {chave: codigo-florestal, titulo: Código Florestal, norma: Lei nº 12.651/2012, esfera: federal, eixo: 09-ambiental-patrimonio, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2012/lei-12651-2012-05-25.md}}
+- {chave: mcmv-2023, titulo: Programa Minha Casa, Minha Vida, norma: Lei nº 14.620/2023, esfera: federal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2023/lei-14620-2023-07-13.md}}
+- {chave: acessibilidade, titulo: Acessibilidade (normas gerais), norma: Lei nº 10.098/2000, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2000/lei-10098-2000-12-19.md}}
+- {chave: adi-adc, titulo: Processo da ADI e da ADC, norma: Lei nº 9.868/1999, esfera: federal, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1999/lei-9868-1999-11-10.md}}
+- {chave: mandado-seguranca, titulo: Mandado de segurança, norma: Lei nº 12.016/2009, esfera: federal, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2009/lei-12016-2009-08-07.md}}
+- {chave: lei-8666, titulo: Antiga lei de licitações (revogada; contratos anteriores), norma: Lei nº 8.666/1993, esfera: federal, eixo: 05-contratacoes-concessoes, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1993/lei-8666-1993-06-21.md}}
+- {chave: publicidade-contratos, titulo: Contratação de serviços de publicidade, norma: Lei nº 12.232/2010, esfera: federal, eixo: 05-contratacoes-concessoes, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2010/lei-12232-2010-04-29.md}}
+- {chave: agencias-reguladoras, titulo: Agências reguladoras, norma: Lei nº 13.848/2019, esfera: federal, eixo: 05-contratacoes-concessoes, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2019/lei-13848-2019-06-25.md}}
+- {chave: tce-rj, titulo: Lei Orgânica do TCE-RJ, norma: Lei Complementar estadual nº 63/1990, esfera: estadual, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: manual}, pendencia: "Confirmar número, data e link oficial na ALERJ antes de citar."}
+- {chave: regulamento-zoneamento, titulo: Regulamento de Zoneamento, norma: Decreto nº 322/1976, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: manual}, pendencia: "Decreto do Executivo, fora da base da CMRJ. Verificar no Plano Diretor (LC 270) o que segue em vigor antes de citar."}
