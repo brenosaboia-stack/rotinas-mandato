@@ -254,6 +254,14 @@ normas:
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 274, ano: 2024}
 
+- chave: lc-97-2009
+  titulo: Empreendimentos habitacionais de interesse social (parâmetros edilícios e transferências)
+  norma: Lei Complementar nº 97, de 10 de julho de 2009
+  esfera: municipal
+  eixo: 03-urbanismo
+  camada: 2
+  fonte: {tipo: cmrj, view: leicomp, numero: 97, ano: 2009}
+
 - chave: coes
   titulo: Código de Obras e Edificações Simplificado (COES)
   norma: Lei Complementar nº 198, de 14 de janeiro de 2019
