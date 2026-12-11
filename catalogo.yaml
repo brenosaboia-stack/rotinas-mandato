@@ -261,6 +261,8 @@ normas:
   eixo: 03-urbanismo
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 274, ano: 2024}
+  alteracoes_conhecidas:
+    - "LC 281/2025 (art. 41: inclui o art. 34-A; art. 42, II: revoga os arts. 5º a 14, 17 a 23, 26 e 38)"
 
 - chave: lc-97-2009
   titulo: Empreendimentos habitacionais de interesse social (parâmetros edilícios e transferências)
@@ -277,6 +279,10 @@ normas:
   eixo: 03-urbanismo
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 198, ano: 2019}
+  alteracoes_conhecidas:
+    - "LC 283/2025 (acrescenta o § 7º ao art. 35)"
+    - "LC 291/2025 (art. 8º: acrescenta parágrafo ao art. 2º)"
+  nota: "O texto da CMRJ ainda não traz duas alterações: o parágrafo acrescido ao art. 2º pela LC 291/2025, art. 8º (parcelamento de lotes bifamiliares com metade do lote mínimo e testada mínima de 6 m, exceto lotes de 8ª e 9ª categorias), e o § 7º do art. 35, acrescido pela LC 283/2025. Antes de citar os arts. 2º e 35, confira nas leis alteradoras (a LC 291/2025 está em fontes/alteradoras/leicomp_291.txt)."
 
 - chave: lc-281-2025
   titulo: Licenciamento e legalização de construções e acréscimos
@@ -285,6 +291,9 @@ normas:
   eixo: 03-urbanismo
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 281, ano: 2025}
+  alteracoes_conhecidas:
+    - "LC 291/2025 (art. 20: art. 19; art. 32: § 1º do art. 12; art. 33: art. 40)"
+    - "LC 301/2026 (art. 58: art. 40, prazo até 1º/12/2026)"
 
 - chave: reviver-centro
   titulo: Programa Reviver Centro
@@ -293,6 +302,10 @@ normas:
   eixo: 03-urbanismo
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 229, ano: 2021}
+  alteracoes_conhecidas:
+    - "LC 264/2023 (arts. 8º-A, 21-A, 52-A, 60, 60-A, 60-B, 61, 62, 65, 65-A a 65-E e 68)"
+    - "LC 301/2026 (arts. 29 e 30: arts. 60, 60-B, 61 (inciso I e §§ 5º, 8º, 9º, 10 e 16), 62, 63, 64, 65-A, 66 e 68; art. 31: inclui os Anexos VI e VII; art. 61, I e II: revoga os incisos III e IV e o § 6º do art. 61 e o art. 65-B)"
+  nota: "Texto original de 2021, sem as alterações das LCs 264/2023 e 301/2026: os dispositivos incluídos (arts. 8º-A, 21-A, 52-A, 60-A, 60-B e 65-A a 65-E) não aparecem, e os arts. 60 a 68 estão na redação original. Antes de citar qualquer desses dispositivos, confira nas leis alteradoras (a LC 301/2026 está em fontes/alteradoras/leicomp_301.txt)."
 
 - chave: ouc-porto
   titulo: Operação Urbana Consorciada da Região do Porto
@@ -304,6 +317,8 @@ normas:
   alteracoes_conhecidas:
     - LC 267/2023 (expande a OUC)
     - LC 301/2026 (AEIU Praça Onze Maravilha)
+    - "LC 291/2025 (arts. 25 a 28: inclui o art. 37-A e os incisos XV e XVI do art. 45; cria os Anexos IX-A e IX-B, áreas excluídas da AEIU do Porto)"
+  nota: "O texto da CMRJ não traz o art. 37-A, os incisos XV e XVI do art. 45 nem os Anexos IX-A e IX-B, incluídos pela LC 291/2025 (arts. 25 a 28), que excluem sete áreas da AEIU e da OUC do Porto. Antes de citar a delimitação da AEIU, confira em fontes/alteradoras/leicomp_291.txt."
 
 - chave: lei-6766
   titulo: Parcelamento do solo urbano
@@ -689,4 +704,4 @@ normas:
 - {chave: publicidade-contratos, titulo: Contratação de serviços de publicidade, norma: Lei nº 12.232/2010, esfera: federal, eixo: 05-contratacoes-concessoes, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2010/lei-12232-2010-04-29.md}}
 - {chave: agencias-reguladoras, titulo: Agências reguladoras, norma: Lei nº 13.848/2019, esfera: federal, eixo: 05-contratacoes-concessoes, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2019/lei-13848-2019-06-25.md}}
 - {chave: tce-rj, titulo: Lei Orgânica do TCE-RJ, norma: Lei Complementar estadual nº 63/1990, esfera: estadual, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: manual}, pendencia: "Confirmar número, data e link oficial na ALERJ antes de citar."}
-- {chave: regulamento-zoneamento, titulo: Regulamento de Zoneamento, norma: Decreto nº 322/1976, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: manual}, pendencia: "Decreto do Executivo, fora da base da CMRJ. Verificar no Plano Diretor (LC 270) o que segue em vigor antes de citar."}
+- {chave: regulamento-zoneamento, titulo: "Regulamento de Zoneamento (revogado; só histórico)", norma: Decreto nº 322/1976, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: manual}, situacao: "Revogado (LC 270/2024, art. 536, XIX)", nota: "Revogado integralmente pelo Plano Diretor (LC 270/2024, art. 536, XIX); situação confirmada no Busca Fácil da SMU em 11/12/2026. Não citar como norma vigente: zoneamento, usos e parâmetros estão no plano-diretor, arts. 333 a 370, e nos Anexos XVIII, XXI e XXII. Só serve para interpretar atos e licenças anteriores a 2024."}
