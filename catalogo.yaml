@@ -8,6 +8,8 @@
 # Fontes de texto:
 #   ctresb = repositório público github.com/ctresb/leis (texto compilado de planalto.gov.br e normas.leg.br)
 #   cmrj   = base de legislação da Câmara Municipal do Rio (aplicnt.camara.rj.gov.br, contlei.nsf)
+#   smu    = Busca Fácil da SMU (www2.rio.rj.gov.br/smu/buscafacil, consulta por ato): decretos e
+#            resoluções urbanísticos do Executivo; só abre pelo navegador (ver scripts/smu.py)
 #   manual = carga manual a partir de arquivo oficial enviado pela equipe
 #
 # Chaves são fixas: servem de identificador comum com a Base de Conhecimento do Mandato
@@ -84,6 +86,8 @@ normas:
     - LC 301/2026 (art. 35, tabela da RP 2.2 do Anexo XXI; art. 61, IV, revoga o § 1º do art. 437)
   regulamentacoes:
     - LC 292/2025 (regulamenta o art. 284, III: intervenção em imóveis com risco estrutural)
+    - Decreto Rio 54.234/2024 (regulamenta a desapropriação por hasta pública, arts. 158 a 160)
+    - Decreto Rio 56.561/2025 (enquadramento das atividades econômicas nas categorias de uso do Anexo XVIII; Anexos I a V alterados pelo Decreto Rio 58.892/2026)
   nota: Texto compilado pelo mandato (scripts/compilar.py) sobre o republicado após rejeição de vetos. Anexos em PDF listados no arquivo; anexos tabulares na versão vigente em anexos/plano-diretor/.
 
 - chave: estatuto-cidade
@@ -282,7 +286,6 @@ normas:
   alteracoes_conhecidas:
     - "LC 283/2025 (acrescenta o § 7º ao art. 35)"
     - "LC 291/2025 (art. 8º: acrescenta parágrafo ao art. 2º)"
-  nota: "O texto da CMRJ ainda não traz duas alterações: o parágrafo acrescido ao art. 2º pela LC 291/2025, art. 8º (parcelamento de lotes bifamiliares com metade do lote mínimo e testada mínima de 6 m, exceto lotes de 8ª e 9ª categorias), e o § 7º do art. 35, acrescido pela LC 283/2025. Antes de citar os arts. 2º e 35, confira nas leis alteradoras (a LC 291/2025 está em fontes/alteradoras/leicomp_291.txt)."
 
 - chave: lc-281-2025
   titulo: Licenciamento e legalização de construções e acréscimos
@@ -305,7 +308,6 @@ normas:
   alteracoes_conhecidas:
     - "LC 264/2023 (arts. 8º-A, 21-A, 52-A, 60, 60-A, 60-B, 61, 62, 65, 65-A a 65-E e 68)"
     - "LC 301/2026 (arts. 29 e 30: arts. 60, 60-B, 61 (inciso I e §§ 5º, 8º, 9º, 10 e 16), 62, 63, 64, 65-A, 66 e 68; art. 31: inclui os Anexos VI e VII; art. 61, I e II: revoga os incisos III e IV e o § 6º do art. 61 e o art. 65-B)"
-  nota: "Texto original de 2021, sem as alterações das LCs 264/2023 e 301/2026: os dispositivos incluídos (arts. 8º-A, 21-A, 52-A, 60-A, 60-B e 65-A a 65-E) não aparecem, e os arts. 60 a 68 estão na redação original. Antes de citar qualquer desses dispositivos, confira nas leis alteradoras (a LC 301/2026 está em fontes/alteradoras/leicomp_301.txt)."
 
 - chave: ouc-porto
   titulo: Operação Urbana Consorciada da Região do Porto
@@ -315,10 +317,9 @@ normas:
   camada: 2
   fonte: {tipo: cmrj, view: leicomp, numero: 101, ano: 2009}
   alteracoes_conhecidas:
-    - LC 267/2023 (expande a OUC)
-    - LC 301/2026 (AEIU Praça Onze Maravilha)
+    - "LC 267/2023 (art. 1º: expande a OUC para \"Região do Porto e adjacências\"; nova redação dos arts. 1º, 2º (caput e § 2º, XVI), 3º, 17, 32 (§ 4º), 33, 36 (§ 5º) e 45; inclui a alínea a do art. 2º, § 2º, XVI, os incisos XVIII a XXV do § 2º do art. 2º, o § 4º do art. 19 e os arts. 17-A, 17-B, 27-A a 27-C, 41-A a 41-L (novo Capítulo V) e 44-A; anexos com a expansão)"
     - "LC 291/2025 (arts. 25 a 28: inclui o art. 37-A e os incisos XV e XVI do art. 45; cria os Anexos IX-A e IX-B, áreas excluídas da AEIU do Porto)"
-  nota: "O texto da CMRJ não traz o art. 37-A, os incisos XV e XVI do art. 45 nem os Anexos IX-A e IX-B, incluídos pela LC 291/2025 (arts. 25 a 28), que excluem sete áreas da AEIU e da OUC do Porto. Antes de citar a delimitação da AEIU, confira em fontes/alteradoras/leicomp_291.txt."
+  nota: "A LC 301/2026 (AEIU Praça Onze Maravilha) aparece na CMRJ como lei relacionada, mas não altera o texto da LC 101/2009."
 
 - chave: lei-6766
   titulo: Parcelamento do solo urbano
@@ -678,14 +679,17 @@ normas:
 
 # ---------------------------------------------------------------- CAMADA 3: CATÁLOGO (só metadados)
 - {chave: res-1678-2025, titulo: Altera o § 2º do art. 17 do Regimento Interno, norma: Resolução nº 1.678/2025, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1678, ano: 2025}}
-- {chave: elom-43-2025, titulo: Emenda à LOM nº 43 (reforma junto com o Regimento), norma: Emenda à Lei Orgânica nº 43, de 10/09/2025, esfera: municipal, eixo: 01-constitucional, camada: 3, fonte: {tipo: cmrj, view: emenda, numero: 43, ano: 2025}}
+- {chave: elom-43-2025, titulo: Emenda à LOM nº 43 (reforma junto com o Regimento), norma: "Emenda à Lei Orgânica nº 43, de 10/09/2025", esfera: municipal, eixo: 01-constitucional, camada: 3, fonte: {tipo: cmrj, view: emenda, numero: 43, ano: 2025}}
 - {chave: conselho-etica-cmrj, titulo: Conselho de Ética e Decoro Parlamentar, norma: Resolução nº 1.133/2009, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1133, ano: 2009}}
 - {chave: medalha-pedro-ernesto, titulo: Medalha de Mérito Pedro Ernesto, norma: Resolução nº 40/1980, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 40, ano: 1980}}
 - {chave: medalha-chiquinha-gonzaga, titulo: Medalha Chiquinha Gonzaga, norma: Resolução nº 846/1999, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 846, ano: 1999}}
 - {chave: medalha-sao-francisco, titulo: Medalha São Francisco de Assis - 3º Milênio, norma: Resolução nº 1.093/2007, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1093, ano: 2007}}
 - {chave: titulo-helio-gracie, titulo: Título de Mérito Esportivo Mestre Hélio Gracie, norma: Resolução nº 1.576/2022, esfera: municipal, eixo: 02-processo-legislativo, camada: 3, fonte: {tipo: cmrj, view: resolucao, numero: 1576, ano: 2022}}
 - {chave: lc-299-2026, titulo: Altera o Plano Diretor (art. 5º), norma: Lei Complementar nº 299/2026, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 299, ano: 2026}}
-- {chave: lc-301-2026, titulo: AEIU Praça Onze Maravilha (altera LC 97, 229, 232, 270 e 281), norma: Lei Complementar nº 301/2026, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 301, ano: 2026}}
+- {chave: lc-292-2025, titulo: "Intervenção do Poder Executivo em imóveis com risco estrutural (regulamenta o art. 284, III, do Plano Diretor)", norma: Lei Complementar nº 292/2025, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 292, ano: 2025}, data: 2025-12-02}
+- {chave: decreto-hasta-publica, titulo: Desapropriação por hasta pública (regulamenta os arts. 158 a 160 do Plano Diretor), norma: Decreto Rio nº 54.234/2024, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: smu, ato: Decreto, numero: 54234, ano: 2024}, data: 2024-04-08, situacao: "Válido (SMU, 12/12/2026)", nota: "Base do caso Barão de Itambi (Decreto Rio 57.681/2026). Texto no Busca Fácil da SMU (consulta por ato) ou no D.O. Rio de 2024."}
+- {chave: decreto-enquadramento-usos, titulo: Enquadramento das atividades econômicas nas categorias de uso do Anexo XVIII do Plano Diretor, norma: Decreto Rio nº 56.561/2025, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: smu, ato: Decreto, numero: 56561, ano: 2025}, data: 2025-08-05, situacao: "Válido (SMU, 12/12/2026)", alteracoes_conhecidas: ["Decreto Rio 58.892/2026, de 11/11/2026 (altera os Anexos I a V)"], nota: "Diz em que categoria de uso cada atividade econômica se enquadra, por zona (Anexo XVIII da LC 270/2024). Conferir os anexos na redação do Decreto Rio 58.892/2026."}
+- {chave: lc-301-2026, titulo: "AEIU Praça Onze Maravilha (altera LC 97, 229, 232, 270 e 281)", norma: Lei Complementar nº 301/2026, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 301, ano: 2026}}
 - {chave: ferros-velhos-1990, titulo: Obrigações dos ferros-velhos (sucata e peças), norma: Lei nº 1.556/1990, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 1556, ano: 1990}}
 - {chave: sucatas-2021, titulo: Identificação de vendedores e compradores de sucata, norma: Lei nº 7.216/2021, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leiord, numero: 7216, ano: 2021}}
 - {chave: ferros-velhos-monitoramento, titulo: Monitoramento por imagens em ferros-velhos e sucatas, norma: Lei Complementar nº 236/2021, esfera: municipal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: cmrj, view: leicomp, numero: 236, ano: 2021}}
@@ -696,7 +700,7 @@ normas:
 - {chave: anvisa, titulo: Sistema Nacional de Vigilância Sanitária e ANVISA, norma: Lei nº 9.782/1999, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1999/lei-9782-1999-01-26.md}}
 - {chave: sus, titulo: Lei Orgânica da Saúde, norma: Lei nº 8.080/1990, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1990/lei-8080-1990-09-19.md}}
 - {chave: codigo-florestal, titulo: Código Florestal, norma: Lei nº 12.651/2012, esfera: federal, eixo: 09-ambiental-patrimonio, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2012/lei-12651-2012-05-25.md}}
-- {chave: mcmv-2023, titulo: Programa Minha Casa, Minha Vida, norma: Lei nº 14.620/2023, esfera: federal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2023/lei-14620-2023-07-13.md}}
+- {chave: mcmv-2023, titulo: "Programa Minha Casa, Minha Vida", norma: Lei nº 14.620/2023, esfera: federal, eixo: 03-urbanismo, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2023/lei-14620-2023-07-13.md}}
 - {chave: acessibilidade, titulo: Acessibilidade (normas gerais), norma: Lei nº 10.098/2000, esfera: federal, eixo: 12-saude-social, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2000/lei-10098-2000-12-19.md}}
 - {chave: adi-adc, titulo: Processo da ADI e da ADC, norma: Lei nº 9.868/1999, esfera: federal, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/1999/lei-9868-1999-11-10.md}}
 - {chave: mandado-seguranca, titulo: Mandado de segurança, norma: Lei nº 12.016/2009, esfera: federal, eixo: 06-controle-transparencia, camada: 3, fonte: {tipo: ctresb, caminho: federal/leis-ordinarias/2009/lei-12016-2009-08-07.md}}
